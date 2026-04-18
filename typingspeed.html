@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Typing Speed Detector</title>
+</head>
+<body>
+
+    <h2>Typing Speed Detector</h2>
+
+    <textarea id="text" rows="6" cols="40" placeholder="Start typing here"></textarea>
+    <br><br>
+
+    <p>Time Left: <span id="time">60</span> sec</p>
+    <p>Words Per Minute: <span id="wpm">0</span></p>
+
+    <button onclick="startTest()">Start</button>
+
+    <script>
+        let timeLeft = 60;
+        let timer;
+
+        function startTest() {
+            clearInterval(timer);
+            timeLeft = 60;
+            document.getElementById("time").innerText = timeLeft;
+            document.getElementById("wpm").innerText = 0;
+            document.getElementById("text").value = "";
+
+            timer = setInterval(function () {
+                timeLeft--;
+                document.getElementById("time").innerText = timeLeft;
+
+                let txt = document.getElementById("text").value;
+                let words = txt.trim().split(" ").filter(word => word !== "").length;
+                let speed = words;
+
+                document.getElementById("wpm").innerText = speed;
+
+                if (timeLeft == 0) {
+                    clearInterval(timer);
+                }
+            }, 1000);
+        }
+    </script>
+
+</body>
+</html>

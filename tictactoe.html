@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Tic Tac Toe</title>
+</head>
+<body>
+
+    <h2>Tic Tac Toe Game</h2>
+
+    <p id="result">Player X Turn</p>
+
+    <div>
+        <button onclick="play(this)"> </button>
+        <button onclick="play(this)"> </button>
+        <button onclick="play(this)"> </button>
+    </div>
+
+    <div>
+        <button onclick="play(this)"> </button>
+        <button onclick="play(this)"> </button>
+        <button onclick="play(this)"> </button>
+    </div>
+
+    <div>
+        <button onclick="play(this)"> </button>
+        <button onclick="play(this)"> </button>
+        <button onclick="play(this)"> </button>
+    </div>
+
+    <br>
+
+    <button onclick="resetGame()">Reset</button>
+
+    <script>
+        let turn = "X";
+
+        function play(btn) {
+            if (btn.innerText == "") {
+                btn.innerText = turn;
+
+                if (checkWinner()) {
+                    document.getElementById("result").innerText = "Player " + turn + " Wins";
+                    disableAll();
+                    return;
+                }
+
+                if (turn == "X") {
+                    turn = "O";
+                    document.getElementById("result").innerText = "Player O Turn";
+                } else {
+                    turn = "X";
+                    document.getElementById("result").innerText = "Player X Turn";
+                }
+            }
+        }
+
+        function checkWinner() {
+            let b = document.getElementsByTagName("button");
+
+            let win = [
+                [0,1,2],
+                [3,4,5],
+                [6,7,8],
+                [0,3,6],
+                [1,4,7],
+                [2,5,8],
+                [0,4,8],
+                [2,4,6]
+            ];
+
+            for (let i of win) {
+                if (
+                    b[i[0]].innerText != "" &&
+                    b[i[0]].innerText == b[i[1]].innerText &&
+                    b[i[1]].innerText == b[i[2]].innerText
+                ) {
+                    return true;
+                }
+            }
+
+            return false;
+        }
+
+        function disableAll() {
+            let b = document.getElementsByTagName("button");
+
+            for (let i = 0; i < 9; i++) {
+                b[i].disabled = true;
+            }
+        }
+
+        function resetGame() {
+            let b = document.getElementsByTagName("button");
+
+            for (let i = 0; i < 9; i++) {
+                b[i].innerText = "";
+                b[i].disabled = false;
+            }
+
+            turn = "X";
+            document.getElementById("result").innerText = "Player X Turn";
+        }
+    </script>
+
+</body>
+</html>
